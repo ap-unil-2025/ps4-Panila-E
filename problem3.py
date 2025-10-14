@@ -6,6 +6,8 @@ Practice combining data structures and writing functions.
 
 
 def create_contact(name, phone, email=""):
+    return{'name': name, 'phone': phone, 'email': email}
+
     """
     Create a contact dictionary.
 
@@ -21,12 +23,13 @@ def create_contact(name, phone, email=""):
         >>> create_contact("Alice", "555-0001", "alice@email.com")
         {'name': 'Alice', 'phone': '555-0001', 'email': 'alice@email.com'}
     """
-    # TODO: Implement this function
-    # Return a dictionary with the contact information
-    pass
+    
 
 
 def add_contact(contacts, name, phone, email=""):
+    contact=create_contact(name, phone, email)
+    contacts.append(contact)
+    return contact
     """
     Add a new contact to the contacts list.
 
@@ -46,15 +49,15 @@ def add_contact(contacts, name, phone, email=""):
         >>> len(contacts)
         1
     """
-    # TODO: Implement this function
-    # Steps:
-    # 1. Create a contact using create_contact()
-    # 2. Add it to the contacts list
-    # 3. Return the contact
-    pass
+   
 
 
 def find_contact_by_name(contacts, name):
+    name=name.lower()
+    for contact in contacts:
+        if contact['name'].lower()==name:
+            return contact
+    return None
     """
     Find a contact by name (case-insensitive).
 
@@ -70,13 +73,16 @@ def find_contact_by_name(contacts, name):
         >>> find_contact_by_name(contacts, 'alice')
         {'name': 'Alice', 'phone': '555-0001', 'email': ''}
     """
-    # TODO: Implement this function
-    # Loop through contacts and compare names (case-insensitive)
-    # Hint: Use .lower() for case-insensitive comparison
-    pass
+    
 
 
 def search_contacts(contacts, search_term):
+    res=[]
+    search_term=search_term.lower()
+    for contact in contacts:
+        if search_term in contact['name'].lower() or search_term in contact['phone']:
+            res.append(contact)
+    return res
     """
     Search for contacts by name or phone (partial match).
 
@@ -95,14 +101,18 @@ def search_contacts(contacts, search_term):
         >>> search_contacts(contacts, 'alice')
         [{'name': 'Alice Smith', 'phone': '555-0001', 'email': ''}]
     """
-    # TODO: Implement this function
-    # Find contacts where search_term appears in name OR phone
-    # Use .lower() for case-insensitive search
-    # Hint: Use 'in' operator to check if search_term is in the string
-    pass
+    
 
 
 def delete_contact(contacts, name):
+    res=False
+    name=name.lower()
+    for i,contact in enumerate(contacts):
+        if contact['name'].lower()==name:
+            contacts.pop(i)
+            res=True
+            break
+    return res
     """
     Delete a contact by name.
 
@@ -120,14 +130,15 @@ def delete_contact(contacts, name):
         >>> len(contacts)
         0
     """
-    # TODO: Implement this function
-    # Find the contact and remove it from the list
-    # Return True if found and deleted, False otherwise
-    # Hint: Use enumerate() to get index, then use .pop() to remove
-    pass
+    
 
 
 def count_contacts_with_email(contacts):
+    res=0
+    for contact in contacts:
+        if contact['email']!="":
+            res+=1
+    return res
     """
     Count how many contacts have an email address.
 
@@ -145,12 +156,14 @@ def count_contacts_with_email(contacts):
         >>> count_contacts_with_email(contacts)
         1
     """
-    # TODO: Implement this function
-    # Count contacts where email is not empty
-    pass
+    
 
 
 def get_all_phone_numbers(contacts):
+    res=[]
+    for contact in contacts:
+        res.append(contact['phone'])
+    return res
     """
     Extract all phone numbers from contacts.
 
@@ -168,13 +181,13 @@ def get_all_phone_numbers(contacts):
         >>> get_all_phone_numbers(contacts)
         ['555-0001', '555-0002']
     """
-    # TODO: Implement this function
-    # Extract phone number from each contact
-    # Hint: Use list comprehension or a loop
-    pass
+    
 
 
 def sort_contacts_by_name(contacts):
+    res=[]
+    res=sorted(contacts, key=lambda c: c['name'])
+    return res
     """
     Return a new list of contacts sorted alphabetically by name.
 
@@ -193,13 +206,15 @@ def sort_contacts_by_name(contacts):
         >>> [c['name'] for c in sorted_contacts]
         ['Alice', 'Charlie']
     """
-    # TODO: Implement this function
-    # Use sorted() with a key function
-    # Hint: sorted(contacts, key=lambda c: c['name'])
-    pass
+    
 
 
 def contact_exists(contacts, name):
+    res=find_contact_by_name(contacts, name)
+    if res is None:
+        return False
+    else:
+        return True
     """
     Check if a contact with the given name exists.
 
@@ -210,9 +225,7 @@ def contact_exists(contacts, name):
     Returns:
         bool: True if contact exists, False otherwise
     """
-    # TODO: Implement this function
-    # Use find_contact_by_name and check if result is not None
-    pass
+    
 
 
 # Test cases
