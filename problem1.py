@@ -5,6 +5,12 @@ Practice working with Python lists - creating, modifying, filtering, and transfo
 
 
 def create_number_list(start, end):
+    res=[]
+    for i in range(start,end+1):
+        res.append(i)
+    return res
+
+    
     """
     Create a list of numbers from start to end (inclusive).
 
@@ -19,12 +25,15 @@ def create_number_list(start, end):
         >>> create_number_list(1, 5)
         [1, 2, 3, 4, 5]
     """
-    # TODO: Implement this function
-    # Hint: Use range() and convert to list
-    pass
+    
 
 
 def filter_even_numbers(numbers):
+    res=[]
+    for x in numbers:
+        if x%2==0:
+            res.append(x)
+    return res
     """
     Return a new list containing only the even numbers.
 
@@ -38,12 +47,14 @@ def filter_even_numbers(numbers):
         >>> filter_even_numbers([1, 2, 3, 4, 5, 6])
         [2, 4, 6]
     """
-    # TODO: Implement this function
-    # You can use a loop or list comprehension
-    pass
+
 
 
 def square_numbers(numbers):
+    res=[]
+    for x in numbers:
+        res.append(x**2)
+    return res
     """
     Return a new list with each number squared.
 
@@ -57,12 +68,14 @@ def square_numbers(numbers):
         >>> square_numbers([1, 2, 3, 4])
         [1, 4, 9, 16]
     """
-    # TODO: Implement this function
-    # Hint: Try a list comprehension!
-    pass
+    
 
 
 def find_max_min(numbers):
+    maxi=max(numbers)
+    mini=min(numbers)
+    return (maxi,mini)
+
     """
     Find the maximum and minimum values in a list.
 
@@ -76,12 +89,18 @@ def find_max_min(numbers):
         >>> find_max_min([3, 1, 4, 1, 5, 9, 2, 6])
         (9, 1)
     """
-    # TODO: Implement this function
-    # You can use max() and min() built-in functions
-    pass
+    
 
 
 def remove_duplicates(items):
+    dico={}
+    res=[]
+    for x in items:
+        if x not in dico:
+            dico[x]=1
+            res.append(x)
+    return res
+
     """
     Remove duplicate items from a list while preserving order.
 
@@ -95,13 +114,26 @@ def remove_duplicates(items):
         >>> remove_duplicates([1, 2, 2, 3, 4, 3, 5])
         [1, 2, 3, 4, 5]
     """
-    # TODO: Implement this function
-    # Hint: You can use a loop and check if item is already in result list
-    # Or convert to set and back to list (but this doesn't preserve order)
-    pass
+    
 
 
 def merge_lists(list1, list2):
+    i=0
+    j=0
+    res=[]
+    while i<len(list1) and j<len(list2):
+        res.append(list1[i])
+        res.append(list2[j])
+        i+=1
+        j+=1
+    while i<len(list1):
+        res.append(list1[i])
+        i+=1
+    while j<len(list2):
+        res.append(list2[j])
+        j+=1
+    return res
+   
     """
     Merge two lists, alternating elements from each.
     If one list is longer, append remaining elements.
@@ -119,12 +151,20 @@ def merge_lists(list1, list2):
         >>> merge_lists([1, 2], [10, 20, 30, 40])
         [1, 10, 2, 20, 30, 40]
     """
-    # TODO: Implement this function
-    # Hint: Use a loop with index, handle different lengths
-    pass
+    
 
 
 def list_statistics(numbers):
+    if not numbers:
+        return None
+    else:
+        somme=sum(numbers)
+        count=len(numbers)
+        average=somme/count
+        maxi=max(numbers)
+        mini=min(numbers)
+        return {'sum':somme,'average':average,'count':count,'max':maxi,'min':mini}
+
     """
     Calculate statistics for a list of numbers.
 
@@ -138,15 +178,14 @@ def list_statistics(numbers):
         >>> list_statistics([1, 2, 3, 4, 5])
         {'sum': 15, 'average': 3.0, 'count': 5, 'max': 5, 'min': 1}
     """
-    if not numbers:
-        return None
 
-    # TODO: Implement this function
-    # Calculate and return a dictionary with the statistics
-    pass
 
 
 def chunk_list(items, chunk_size):
+    res=[]
+    for i in range(0,len(items),chunk_size):
+        res.append(items[i:i+chunk_size])
+    return res
     """
     Split a list into chunks of specified size.
 
@@ -161,9 +200,7 @@ def chunk_list(items, chunk_size):
         >>> chunk_list([1, 2, 3, 4, 5, 6, 7], 3)
         [[1, 2, 3], [4, 5, 6], [7]]
     """
-    # TODO: Implement this function
-    # Hint: Use list slicing in a loop
-    pass
+    
 
 
 # Test cases
